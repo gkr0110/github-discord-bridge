@@ -1,0 +1,87 @@
+# GitHub-Discord Bridge Configuration File
+# Copy this to discord-bridge.yml and customize for your needs
+#
+# Features:
+# - Event-based routing to specific Discord webhooks
+# - Filter events based on action, labels, branches, draft status
+# - Enable/disable specific event types
+# - Thread support for Discord conversations
+
+# Global settings
+include_draft_prs: false
+include_draft_releases: false
+enable_threads: false  # Creates threads for PR discussions
+
+# Event-specific configuration
+events:
+  
+  # Pull Request events
+  pull_request:
+    # Which Discord webhook to use (env var name)
+    webhook: DISCORD_WEBHOOK_DEV
+    
+    # Optional: Filter which events to process
+    filters:
+      # Only process these actions
+      action: opened
+      # Only include PRs with these labels
+      labels_include:
+        - important
+        - bug
+      # Exclude PRs with these labels
+      labels_exclude:
+        - wontfix
+        - duplicate
+      # Don't send draft PRs (can be overridden with include_draft_prs)
+      is_draft: false
+
+  # Push events
+  push:
+    webhook: DISCORD_WEBHOOK_DEV
+    filters:
+      # Only process pushes to specific branches
+      branch:
+        - main
+        - develop
+        - staging
+
+  # Issue events
+  issues:
+    webhook: DISCORD_WEBHOOK_DEV
+    filters:
+      action: opened
+      labels_include:
+        - bug
+        - critical
+
+  # Release events
+  release:
+    # Pre-releases go to dev
+    webhook: DISCORD_WEBHOOK_ANNOUNCEMENTS
+    filters:
+      is_draft: false
+      # Only notify on main releases, not pre-releases
+
+  # Discussion events (new!)
+  discussion:
+    webhook: DISCORD_WEBHOOK_DEV
+    filters:
+      action: created
+
+  # Pull Request Review events (new!)
+  pull_request_review:
+    webhook: DISCORD_WEBHOOK_DEV
+    filters:
+      action: submitted
+
+  # Workflow Run events (new!)
+  workflow_run:
+    webhook: DISCORD_WEBHOOK_DEV
+    filters:
+      action: completed
+
+  # Repository events (new!)
+  repository:
+    webhook: DISCORD_WEBHOOK_DEV
+    filters:
+      action: created

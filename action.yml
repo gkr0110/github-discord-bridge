@@ -1,14 +1,26 @@
 name: 'GitHub-Discord Bridge'
-description: 'Forwards GitHub webhook events to Discord channels with automatic formatting'
+description: 'Production-ready bridge that forwards GitHub webhook events to Discord with security, filtering, and advanced formatting'
 inputs:
   webhook_dev:
-    description: 'Discord Webhook URL for Dev channel (PRs, issues, pre-releases)'
+    description: |
+      Discord Webhook URL for Dev channel (PRs, issues, discussions, reviews, dev pushes, pre-releases).
+      Optional - set at least one webhook to enable notifications.
     required: false
   webhook_alerts:
-    description: 'Discord Webhook URL for Alerts channel (main branch pushes)'
+    description: |
+      Discord Webhook URL for Alerts channel (main branch pushes, CI/CD workflows).
+      Optional - set at least one webhook to enable notifications.
     required: false
   webhook_announcements:
-    description: 'Discord Webhook URL for Announcements channel (main releases)'
+    description: |
+      Discord Webhook URL for Announcements channel (main releases, repository events).
+      Optional - set at least one webhook to enable notifications.
+    required: false
+  webhook_secret:
+    description: |
+      (Optional) GitHub webhook secret for HMAC-SHA256 signature verification.
+      Improves security by validating that webhooks come from GitHub.
+      Set the same value in GitHub Settings → Webhooks → Secret.
     required: false
 runs:
   using: 'docker'
@@ -17,6 +29,7 @@ runs:
     DISCORD_WEBHOOK_DEV: ${{ inputs.webhook_dev }}
     DISCORD_WEBHOOK_ALERTS: ${{ inputs.webhook_alerts }}
     DISCORD_WEBHOOK_ANNOUNCEMENTS: ${{ inputs.webhook_announcements }}
+    GITHUB_WEBHOOK_SECRET: ${{ inputs.webhook_secret }}
 
 branding:
   icon: bell
